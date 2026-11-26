@@ -4,7 +4,7 @@ Equipe
 
 Integrantes = Eduardo Santana, Alan Lins, José Ricardo, Vinicius Matos
 
-Repositório = https://github.com/Santof-dev/quiz-devops-aula
+Repositório = https://github.com/garcesdev/quiz-devops-aula
 
 Endereço publicado
 
@@ -315,27 +315,27 @@ Registre o link da execução com testes reprovados e publicar skipped e o link 
 
 ### Q23
 
-Integrante = Eduardo Santana dos Santos
+Integrante = José Ricardo Morais de Souza Garcês
 
 Se alguém remover needs: testes do job publicar, a falha de testes ainda garante o bloqueio? Qual configuração você restauraria e como comprovaria a correção?
 
-Resposta = Não. Se a linha needs: testes for removida, o job publicar poderá ser executado independentemente do resultado dos testes. Para corrigir esse problema, restauraria a configuração needs: testes no job publicar. Para comprovar a correção, introduziria uma falha controlada e verificaria se os testes foram reprovados e a publicação ficou com o status skipped.
+Resposta = Não. Se a linha needs: testes for removida do job publicar, ele deixa de depender do job de testes e passa a ser executado independentemente do resultado deles. Assim, uma falha nos testes não bloquearia mais a publicação, e código com defeito poderia chegar à etapa final. Para corrigir, eu restauraria a linha needs: testes no job publicar, recolocando a dependência entre os jobs. Para comprovar a correção, introduziria uma falha controlada nos testes e verificaria que os testes são reprovados e que o job publicar fica com o status skipped; depois, removeria a falha e confirmaria que os testes passam e a publicação ocorre normalmente.
 
-Observação após a execução = Na execução 45863356457 da etapa anterior, os testes falharam e o job publicar ficou com o status skipped. Na execução final 45864360668, os seis testes foram aprovados e a publicação ocorreu normalmente, demonstrando o funcionamento da dependência entre os jobs.
+Observação após a execução: Na execução 45863356457, da etapa anterior, os testes falharam e o job publicar ficou com o status skipped, o que mostra que o bloqueio funcionou. Na execução final 45864360668, os seis testes foram aprovados e a publicação foi realizada normalmente. Os dois resultados juntos demonstram que a dependência needs: testes impede a publicação quando os testes falham e a libera quando eles passam
 
 ### Q24
 
-Integrante = Eduardo Santana dos Santos
+Integrante = José Ricardo Morais de Souza Garcês
 
 Escolha um comportamento de uma aplicação que seu grupo poderia construir. Proponha um teste com entrada e resultado esperado e explique em que momento do pipeline ele deve executar.
 
-Resposta = Uma aplicação que o grupo poderia construir seria um quiz educacional com cálculo automático de pontuação. O teste proposto verifica se duas respostas corretas e uma incorreta resultam em dois pontos.
+Resposta = Uma aplicação que o grupo poderia construir é um boletim online que recebe as notas de um aluno e informa se ele está aprovado, em recuperação ou reprovado. O teste proposto verifica o caso limite da aprovação: uma média exatamente igual a 7 deve resultar em "aprovado".
 
-Entrada: respostas [0, 1, 3] e gabarito [0, 1, 2].
+Entrada: notas [8, 6, 7] (média 7).
 
-Resultado esperado: 2 pontos.
+Resultado esperado: "aprovado".
 
-Esse teste deve ser executado no job testes, por meio do comando npm test, antes da publicação da aplicação, evitando que erros na pontuação sejam disponibilizados aos usuários
+Esse teste deve ser executado no job testes, por meio do comando npm test, antes do job publicar, que depende dele por needs: testes. Assim, um erro na regra de aprovação, como usar > no lugar de >=, seria detectado antes de chegar aos usuários.
 
 Observação após a execução = Foi adicionado um sexto teste automatizado para verificar a pontuação de duas respostas corretas. Na execução 45864360668, os seis testes foram aprovados, sem nenhuma falha, e o job publicar foi executado com sucesso.
 
