@@ -329,14 +329,15 @@ Integrante = José Ricardo Morais de Souza Garcês
 
 Escolha um comportamento de uma aplicação que seu grupo poderia construir. Proponha um teste com entrada e resultado esperado e explique em que momento do pipeline ele deve executar.
 
-Resposta = Uma aplicação que o grupo poderia construir é um boletim online que recebe as notas de um aluno e informa se ele está aprovado, em recuperação ou reprovado. O teste proposto verifica o caso limite da aprovação: uma média exatamente igual a 7 deve resultar em "aprovado".
+Resposta = Uma aplicação que o grupo poderia construir é um quiz online de DevOps, que recebe as respostas dos usuários e calcula sua pontuação de acordo com os acertos.
 
-Entrada: notas [8, 6, 7] (média 7).
+O teste proposto verifica se o sistema identifica uma resposta incorreta e não adiciona pontos à pontuação do usuário.
 
-Resultado esperado: "aprovado".
+Entrada:uma resposta incorreta.
 
-Esse teste deve ser executado no job testes, por meio do comando npm test, antes do job publicar, que depende dele por needs: testes. Assim, um erro na regra de aprovação, como usar > no lugar de >=, seria detectado antes de chegar aos usuários.
+Resultado esperado: pontuação igual a 0 para essa resposta.
 
+Esse teste deve ser executado no job `testes`, por meio do comando `npm test`, antes do job `publicar`, que depende dele por meio de `needs: testes`. Assim, qualquer erro na contabilização da pontuação seria identificado antes de a aplicação ser disponibilizada aos usuários.
 Observação após a execução = Foi adicionado um sexto teste automatizado para verificar a pontuação de duas respostas corretas. Na execução 45864360668, os seis testes foram aprovados, sem nenhuma falha, e o job publicar foi executado com sucesso.
 
 Evidência = https://github.com/Santof-dev/quiz-devops-aula/actions/runs/45864360668
